@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Bujiii 💖</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      padding: 40px;
+    }
+
+    .page { display:none; }
+    .active { display:block; }
+
+    button {
+      padding: 12px 25px;
+      margin: 15px;
+      background: #ff2e63;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .cake {
+      font-size: 120px;
+    }
+
+    /* 🎁 BIG GIFT BOX */
+    .gift {
+      font-size: 80px;
+      cursor: pointer;
+      display: inline-block;
+      margin: 20px;
+      transition: 0.3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.3);
+    }
+
+    /* POP animation */
+    .pop {
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.6); }
+      100% { transform: scale(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- PASSCODE -->
+<div id="p1" class="page active">
+  <h2>Enter Secret Code 🔐😏</h2>
+  <input type="password" id="pass">
+  <br>
+  <button onclick="check()">Unlock 💖</button>
+</div>
+
+<!-- CAKE -->
+<div id="p2" class="page">
+  <h2>🎂 Blow the Candle bujiii 😘</h2>
+  <div id="cake" class="cake">🎂</div>
+  <button onclick="blow()">Blow 🎂</button>
+</div>
+
+<!-- LETTER -->
+<div id="p3" class="page">
+  <button onclick="next(4)">Open Letter 💌</button>
+</div>
+
+<div id="p4" class="page">
+  <p>
+    🎉 Many more happy returns of the day bangarammm ❤️❤️❤️ <br><br>
+    🎂 Happy birthday samuelooooo my bujiii 😘😘😘😘 <br><br>
+    😂 Appude ayipoledhuuuu… inka vundhi neeku gift 🎁😏
+  </p>
+  <button onclick="next(5)">Show Gifts 😎</button>
+</div>
+
+<!-- 🎁 BIG GIFTS -->
+<div id="p5" class="page">
+  <h2>Choose Your Surprise 😏🎁</h2>
+
+  <div id="g1" class="gift" onclick="openGift(6,this)">🎁</div>
+  <div id="g2" class="gift" onclick="openGift(7,this)">🎁</div>
+  <div id="g3" class="gift" onclick="openGift(8,this)">🎁</div>
+</div>
+
+<!-- LETTER 1 -->
+<div id="p6" class="page">
+  <p>
+    💖 Many more happy returns of the day bangaram <br><br>
+    Hope you lead your life successfully with your loved ones <br>
+    Adhe nene ayithe baguntadi 🥲
+  </p>
+</div>
+
+<!-- LETTER 2 -->
+<div id="p7" class="page">
+  <p>
+    I never knew a spontaneous decision could change my life…<br><br>
+    podhunne lechedhi nee thought tho ne padukonedhi nee thought tho ne 💭<br><br>
+    Love you bangaram ❤️❤️
+  </p>
+</div>
+
+<!-- PROPOSAL -->
+<div id="p8" class="page">
+  <h2>💍 Important Question 😏</h2>
+  <p>Will you marry me? 💖</p>
+  <input id="ans">
+  <button onclick="final()">Submit 😁</button>
+</div>
+
+<!-- FINAL -->
+<div id="p9" class="page">
+  <h1>🎉 HURRAYYYYYY 😍💖🎉</h1>
+</div>
+
+<script>
+function check(){
+  let p=document.getElementById("pass").value;
+  if(p==="2307"){show("p2")}
+  else{alert("Wrong 😝")}
+}
+
+function next(n){show("p"+n)}
+
+function blow(){
+  let cake=document.getElementById("cake");
+  cake.style.transform="scale(1.5)";
+  cake.style.opacity="0";
+  setTimeout(()=>{show("p3")},500);
+}
+
+/* 🎁 GIFT OPEN ANIMATION */
+function openGift(page,el){
+  el.classList.add("pop");
+  setTimeout(()=>{
+    show("p"+page);
+  },400);
+}
+
+function final(){
+  let a=document.getElementById("ans").value.toLowerCase();
+  if(a==="yes"){show("p9")}
+  else{alert("Yes ani type cheyyali 😏")}
+}
+
+function show(id){
+  let pages=document.querySelectorAll(".page");
+  pages.forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
